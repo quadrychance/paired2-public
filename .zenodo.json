@@ -2,7 +2,7 @@
   "title": "paired 2: binary star candidates from Gaia DR4 radial velocities",
   "version": "0.1.0",
   "upload_type": "software",
-  "description": "<p>paired2 scores the scatter of Gaia DR4 epoch radial velocities for every star with external G_RVS &lt;= 14 and calibrates the score against certified single stars. It gives two p-values per star (p_raw and p_single), a forward model that passes simulated companions through the same scoring and calibration, and per-star likelihoods over companion semi-amplitude. It extends paired (Chance et al. 2025, ApJ 992, 131) and its Gaia DR3 update paired 1.5 to Gaia DR4.</p>",
+  "description": "<p>paired flags binary-star candidates among the 29,769,789 Gaia DR4 stars with epoch radial velocities (external G<sub>RVS</sub> &lt;= 14). Most binaries in Gaia are unresolved, but a companion tugs its host, and that motion appears as extra scatter in the star's radial velocities. paired compares each star's scatter to what a genuinely single star with similar properties shows. Stars with significantly more scatter are binary candidates.</p><p>paired 2 extends paired 1.5 to Gaia DR4. In DR4 we score each star's individual epoch velocities rather than the combined radial-velocity error, and we calibrate the score against the paired 1.5 reference of certified single stars, after removing those that DR4 shows to be binaries. The catalogue gives two values per star: <code>p_raw</code>, the calibrated p-value, and <code>p_single</code>, recalibrated to be uniform for single stars at every relative error, G<sub>RVS</sub> and colour. It is important to note that <code>p_single</code> is not the probability that a star is single.</p><p>The software runs the full pipeline from the DR4 tables to the catalogue, and provides a forward model that passes simulated companions through the same scoring and calibration, together with a per-star likelihood over companion semi-amplitude for population studies. The catalogue and the certified-single reference are in a separate record (DOI 10.5281/zenodo.25020632). Stars fainter than G<sub>RVS</sub> = 14 have only summary statistics in DR4 and are not in this version. We will add them in a later version.</p><p>This project was developed in part at the 2026 Gaia Relay in New York City, hosted by the Center for Computational Astrophysics of the Flatiron Institute. We ask that users include the Gaia, SDSS and LAMOST acknowledgements listed in the paired2 README.</p>",
   "creators": [
     {
       "name": "Chance, Quadry",
@@ -15,20 +15,66 @@
     "Gaia DR4",
     "radial velocity",
     "binary stars",
-    "stellar multiplicity"
+    "stellar multiplicity",
+    "spectroscopic binaries",
+    "stellar catalog",
+    "exoplanet host stars"
   ],
   "related_identifiers": [
     {
+      "identifier": "10.5281/zenodo.25020632",
+      "relation": "isSupplementedBy",
+      "resource_type": "dataset",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "arXiv:2206.11275",
+      "relation": "isSupplementTo",
+      "resource_type": "publication-article",
+      "scheme": "arxiv"
+    },
+    {
       "identifier": "10.3847/1538-4357/adfb68",
-      "relation": "references",
+      "relation": "isSupplementTo",
       "resource_type": "publication-article",
       "scheme": "doi"
     },
     {
       "identifier": "10.5281/zenodo.6677444",
       "relation": "isDerivedFrom",
-      "resource_type": "software",
+      "resource_type": "dataset",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.1051/0004-6361/201629272",
+      "relation": "isDerivedFrom",
+      "resource_type": "publication-article",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "arXiv:2612.04042",
+      "relation": "isDerivedFrom",
+      "resource_type": "publication-article",
+      "scheme": "arxiv"
+    },
+    {
+      "identifier": "10.3847/1538-3881/aa784d",
+      "relation": "isDerivedFrom",
+      "resource_type": "publication-article",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.3847/1538-4365/ac4414",
+      "relation": "isDerivedFrom",
+      "resource_type": "publication-article",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.1088/1674-4527/12/9/003",
+      "relation": "isDerivedFrom",
+      "resource_type": "publication-article",
       "scheme": "doi"
     }
-  ]
+  ],
+  "language": "eng"
 }

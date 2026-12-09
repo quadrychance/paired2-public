@@ -5,7 +5,8 @@ In this tutorial we build a small mock DR4 data set, run the full pipeline on it
 the injected truth. It takes a few minutes on a laptop.
 
 The mock is built from real paired 1.5 stars. The user needs the paired 1.5 catalogue
-(``paired_v1.5_catalog.parquet``) and the certified-single reference.
+(``paired_v1.5_catalog.parquet``, https://doi.org/10.5281/zenodo.6677444) and the certified-single reference
+(``certified_singles.parquet``, https://doi.org/10.5281/zenodo.25020632).
 
 Build the mock
 --------------

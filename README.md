@@ -57,7 +57,8 @@ pip install ".[fits]"       # astropy and pandas, for FITS or VOTable inputs
 ## Running
 
 The pipeline requires Gaia DR4 tables and the certified-single reference in one data directory. The tables and
-columns are listed in the documentation (Reference, Inputs).
+columns are listed in the documentation (Reference, Inputs). The reference is in the paired2 catalogue record on
+Zenodo (https://doi.org/10.5281/zenodo.25020632).
 
 ```
 python -m paired2.pipeline --data DATA all
@@ -140,6 +141,8 @@ Papers to cite:
 
 - Gaia Collaboration et al. 2016, A&A, 595, A1 (The Gaia mission)
 - Gaia Collaboration et al. 2026, Gaia Data Release 4: content and properties
+- Blomme et al. 2026, Gaia Data Release 4: Epoch Radial Velocity Spectrometer spectra and radial velocities
+  (arXiv:2612.04042)
 - Majewski et al. 2017, AJ, 154, 94 (APOGEE)
 - Abdurro'uf et al. 2022, ApJS, 259, 35 (SDSS DR17)
 - Blanton et al. 2017, AJ, 154, 28 (SDSS-IV)
