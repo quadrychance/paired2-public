@@ -1,0 +1,34 @@
+{
+  "title": "paired 2: binary star candidates from Gaia DR4 radial velocities",
+  "version": "0.1.0",
+  "upload_type": "software",
+  "description": "<p>paired2 scores the scatter of Gaia DR4 epoch radial velocities for every star with external G_RVS &lt;= 14 and calibrates the score against certified single stars. It gives two p-values per star (p_raw and p_single), a forward model that passes simulated companions through the same scoring and calibration, and per-star likelihoods over companion semi-amplitude. It extends paired (Chance et al. 2025, ApJ 992, 131) and its Gaia DR3 update paired 1.5 to Gaia DR4.</p>",
+  "creators": [
+    {
+      "name": "Chance, Quadry",
+      "affiliation": "NASA Goddard Space Flight Center",
+      "orcid": "0000-0002-9916-3517"
+    }
+  ],
+  "license": "MIT",
+  "keywords": [
+    "Gaia DR4",
+    "radial velocity",
+    "binary stars",
+    "stellar multiplicity"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "10.3847/1538-4357/adfb68",
+      "relation": "references",
+      "resource_type": "publication-article",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.5281/zenodo.6677444",
+      "relation": "isDerivedFrom",
+      "resource_type": "software",
+      "scheme": "doi"
+    }
+  ]
+}

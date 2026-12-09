@@ -1,0 +1,8 @@
+__pycache__/
+*.pyc
+*.egg-info/
+.DS_Store
+/data
+/reference/
+/studies/output/
+/docs/_build/
