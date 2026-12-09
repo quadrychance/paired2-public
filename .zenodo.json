@@ -58,6 +58,12 @@
       "scheme": "arxiv"
     },
     {
+      "identifier": "arXiv:2612.05093",
+      "relation": "isDerivedFrom",
+      "resource_type": "publication-article",
+      "scheme": "arxiv"
+    },
+    {
       "identifier": "10.3847/1538-3881/aa784d",
       "relation": "isDerivedFrom",
       "resource_type": "publication-article",

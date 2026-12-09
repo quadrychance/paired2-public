@@ -143,6 +143,8 @@ Papers to cite:
 - Gaia Collaboration et al. 2026, Gaia Data Release 4: content and properties
 - Blomme et al. 2026, Gaia Data Release 4: Epoch Radial Velocity Spectrometer spectra and radial velocities
   (arXiv:2612.04042)
+- Sartoretti et al. 2026, Gaia Data Release 4. Derivation and publication of the RVS data products
+  (arXiv:2612.05093)
 - Majewski et al. 2017, AJ, 154, 94 (APOGEE)
 - Abdurro'uf et al. 2022, ApJS, 259, 35 (SDSS DR17)
 - Blanton et al. 2017, AJ, 154, 28 (SDSS-IV)
