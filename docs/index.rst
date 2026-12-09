@@ -46,3 +46,9 @@ DR4.
    :caption: Explanation
 
    explanation/method
+
+.. toctree::
+   :maxdepth: 1
+   :caption: About
+
+   acknowledgements

@@ -1,5 +1,5 @@
 cff-version: 1.2.0
-message: "If you use paired2, please cite the software and the paired paper."
+message: "If you use paired2, please cite the software and the paired paper, and the Gaia, APOGEE and SDSS papers listed in the README."
 title: "paired 2: binary star candidates from Gaia DR4 radial velocities"
 version: 0.1.0
 date-released: 2026-12-09
