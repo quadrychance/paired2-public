@@ -77,9 +77,16 @@ The catalogue has one row per star with epoch radial velocities. The main column
 
 - `p_raw`: p-value of the radial-velocity scatter, calibrated on the reference stars.
 - `p_single`: `p_raw` recalibrated to be uniform for the reference stars at every relative error, G_RVS and
-  colour. `p_single` is not the probability that a star is single.
+  colour.
 - `cal_status`: 0 if the star has a p-value.
 - `f0_extrapolated`: the star's relative error is above the range of the reference stars.
+
+It is important to note that `p_single` is not the probability that a star is single. `p_single` is the
+probability that a single star with the same relative error, G_RVS and colour would show radial-velocity
+scatter at least as large as the star's. A small value therefore means the scatter is unusual for a single
+star. Turning it into the probability that a star is single requires two further ingredients: the fraction of
+stars with companions, and how likely the star's scatter is under a companion. `paired2.likelihood` provides
+the second.
 
 ## Tests
 

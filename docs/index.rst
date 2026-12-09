@@ -15,7 +15,14 @@ The catalogue gives two p-values per star:
 ``p_single``
     ``p_raw`` recalibrated to be uniform for single stars at every relative error, G_RVS and colour.
 
-It is important to note that neither is the probability that a star is single or binary. For population
+It is important to note that neither value is the probability that a star is single. ``p_single`` is the
+probability that a single star with the same relative error, G_RVS and colour would show radial-velocity
+scatter at least as large as the star's. A small value therefore means the scatter is unusual for a single
+star. Turning it into the probability that a star is single requires two further ingredients: the fraction of
+stars with companions, and how likely the star's scatter is under a companion. ``paired2.likelihood`` provides
+the second.
+
+For population
 studies, paired2 also provides a forward model and a per-star likelihood over companion semi-amplitude.
 
 paired2 extends paired (Chance et al. 2025, ApJ 992, 131) and its Gaia DR3 update, paired 1.5, to Gaia DR4.
