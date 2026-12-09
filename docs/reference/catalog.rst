@@ -1,7 +1,7 @@
 Catalogue columns
 =================
 
-``out/paired2_catalog.parquet``, one row per star with DR4 epoch radial velocities.
+``out/paired2_catalog.parquet``, one row per star with DR4 epoch radial velocities. Missing values are null.
 
 ==========================  ==========================================================================
 column                      description

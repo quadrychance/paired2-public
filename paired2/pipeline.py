@@ -468,7 +468,7 @@ def stage_likelihood_grid(data, grid_stars=10_000, grid_injections=200, **_):
 
 
 def stage_catalog(data, **_):
-    """Write ``out/paired2_catalog.parquet``.
+    """Write ``out/paired2_catalog.parquet``. Missing values are null.
 
     Parameters
     ----------
@@ -478,7 +478,7 @@ def stage_catalog(data, **_):
     ps = io.work_path("p_single_epoch.parquet", data)
     if ps.exists():
         d = d.join(pl.read_parquet(ps), on="source_id", how="left")
-    cat = d.select([c for c in CATALOG_COLUMNS if c in d.columns])
+    cat = d.select([c for c in CATALOG_COLUMNS if c in d.columns]).fill_nan(None)
     cat.write_parquet(io.out_path("paired2_catalog.parquet", data))
     _log(data, "catalog", dict(n=cat.height, columns=cat.columns))
 
