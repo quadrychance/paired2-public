@@ -5,6 +5,9 @@ scatter exceed the amount expected for similar-looking single stars? We answer i
 each star, and we provide the forward model needed to interpret those p-values for a population. paired2
 extends paired (Chance et al. 2025, ApJ 992, 131) and its Gaia DR3 update, paired 1.5, to Gaia DR4.
 
+**This is a pre-release (version 0.1.0).** Values and columns may change in later versions. The paper
+describing paired2 is in preparation.
+
 The documentation source is in `docs/`.
 
 ## Why paired2
