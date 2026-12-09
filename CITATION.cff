@@ -5,6 +5,15 @@ version: 0.1.0
 date-released: 2026-12-09
 license: MIT
 repository-code: "https://github.com/quadrychance/paired2-public"
+url: "https://paired2-public.readthedocs.io"
+doi: 10.5281/zenodo.25020641
+identifiers:
+  - type: doi
+    value: 10.5281/zenodo.25020641
+    description: "paired2 software, all versions"
+  - type: doi
+    value: 10.5281/zenodo.25020631
+    description: "paired2 catalog and certified-single reference, all versions"
 type: software
 authors:
   - family-names: Chance

@@ -1,5 +1,8 @@
 # paired2
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25020641.svg)](https://doi.org/10.5281/zenodo.25020641)
+[![Documentation](https://readthedocs.org/projects/paired2-public/badge/?version=latest)](https://paired2-public.readthedocs.io)
+
 paired2 asks a simple question of every star with Gaia DR4 epoch radial velocities: does its radial-velocity
 scatter exceed the amount expected for similar-looking single stars? We answer it with a calibrated p-value for
 each star, and we provide the forward model needed to interpret those p-values for a population. paired2
@@ -8,7 +11,7 @@ extends paired (Chance et al. 2025, ApJ 992, 131) and its Gaia DR3 update, paire
 **This is a pre-release (version 0.1.0).** Values and columns may change in later versions. The paper
 describing paired2 is in preparation.
 
-The documentation source is in `docs/`.
+The documentation is at https://paired2-public.readthedocs.io.
 
 ## Why paired2
 
@@ -102,7 +105,8 @@ environment variables `PAIRED15_CATALOG` and `PAIRED2_CERTIFIED`. paired 1.5 is 
 
 ## Citing
 
-We ask that users cite the software and Chance et al. (2025). `CITATION.cff` gives both.
+We ask that users cite the software (https://doi.org/10.5281/zenodo.25020641), the catalog
+(https://doi.org/10.5281/zenodo.25020631) when they use it, and Chance et al. (2025). `CITATION.cff` gives these.
 
 ## Acknowledgements
 
