@@ -19,12 +19,12 @@ Stages, in order. Each reads earlier stages' outputs from DATA/work::
                   conditional distribution of p_raw given rel, G_RVS and BP-RP. Writes work/f0_model.joblib,
                   work/null_model_epoch.parquet and out/null_model_epoch.json.
     p_single      p_single = F0(p_raw | rel, G_RVS, BP-RP) for every star. It is uniform for single stars at
-                  every rel, G_RVS and colour. f0_extrapolated marks rel above the singles' 99.5th percentile
+                  every rel, G_RVS and color. f0_extrapolated marks rel above the singles' 99.5th percentile
                   in the star's G_RVS bin. Writes work/p_single_epoch.parquet.
     sb1_response  Period, K1 and rel of DR4 SB1-type binaries (raw/nss). completeness.Response draws the
                   error inflation of injected companions from it. Writes work/sb1_response.parquet.
     likelihood_grid
-                  Injections into a grid of catalogue stars, tabulated as the density of p_single at each K
+                  Injections into a grid of catalog stars, tabulated as the density of p_single at each K
                   (likelihood.build_grid). Writes work/likelihood_grid.npz.
     catalog       Writes out/paired2_catalog.parquet.
 
@@ -243,7 +243,7 @@ def _calibrate_forest(data, ref):
 def _error_scale_report(data, ref, family):
     """Check on certified singles whether the DR4 reported errors describe their scatter. f = 1 if they do
     (epoch_score.error_scale). Reported pooled, by G_RVS, by transit-count quartile and in
-    G_RVS x colour x M_G cells, in out/error_scale_<family>.json. Diagnostic only."""
+    G_RVS x color x M_G cells, in out/error_scale_<family>.json. Diagnostic only."""
     q, T = ref["q"].to_numpy(), ref["n_transits"].to_numpy()
     f, lo, hi = epoch_score.error_scale(q, T)
     by_grvs = epoch_score.error_scale_table(ref, {"external_apparent_grvs": 1.0})

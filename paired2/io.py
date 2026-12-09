@@ -8,7 +8,7 @@ Layout under DATA (see paths.py)::
                     neighbourhood (dr3_neighbourhood). raw/nss_ids, raw/nss_astrometry and raw/vbroad are read
                     directly by the stages that use them.
     work/           stage outputs (parquet)
-    out/            catalogue, logs and checks
+    out/            catalog, logs and checks
 """
 from pathlib import Path
 
@@ -66,7 +66,7 @@ def work_path(name, data=None):
 
 
 def out_path(name, data=None):
-    """Path of a catalogue, log or check file. Creates ``DATA/out`` if needed.
+    """Path of a catalog, log or check file. Creates ``DATA/out`` if needed.
 
     Parameters
     ----------

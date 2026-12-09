@@ -2,7 +2,7 @@ Acknowledgements
 ================
 
 paired2 uses Gaia DR4 data and a certified-single reference built from APOGEE DR17 and LAMOST DR11
-spectroscopy. We ask that users of paired2 or its catalogue also cite the Gaia, APOGEE and SDSS papers below and
+spectroscopy. We ask that users of paired2 or its catalog also cite the Gaia, APOGEE and SDSS papers below and
 include the Gaia, SDSS and LAMOST acknowledgements.
 
 Quadry Chance's research was supported by an appointment to the NASA Postdoctoral Program at the NASA Goddard

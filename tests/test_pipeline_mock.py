@@ -6,13 +6,13 @@ Checks:
 - Strong injected binaries get small p_raw and p_single.
 - True single field stars (not certified, not binary) have uniform p_single. The fractions below 0.01, 0.05,
   0.2 and 0.5 must be within binomial error.
-- Forward model: on 20 random catalogue stars, a 100 d companion is detected with median probability at most
+- Forward model: on 20 random catalog stars, a 100 d companion is detected with median probability at most
   0.05 at K = 0.3 km/s and at least 0.8 at K = 100 km/s.
 - Likelihood: for strong binaries the posterior median K has rank correlation above 0.5 with the true K. For
   true single field stars the median ln L at K = 100 km/s is within 0.3 of ln(1 - D), where D is the median
   detection probability at K = 100 km/s over the orbit prior.
 
-No pytest dependency. Takes several minutes. Needs the paired 1.5 catalogue and the certified-single
+No pytest dependency. Takes several minutes. Needs the paired 1.5 catalog and the certified-single
 reference, given by the environment variables PAIRED15_CATALOG and PAIRED2_CERTIFIED. Run with
 
     python tests/test_pipeline_mock.py [data_dir]
@@ -74,7 +74,7 @@ def check(data):
 
     from paired2 import completeness, forward, likelihood
     rng = np.random.default_rng(3)
-    lc = likelihood.catalogue(data).join(truth, on="source_id")
+    lc = likelihood.catalog(data).join(truth, on="source_id")
     tg = lc.sample(20, seed=3)
     comp = completeness.load(data, tg)
     rows = np.arange(tg.height)

@@ -2,9 +2,9 @@
 
 p_single is uniform for single stars, so its density under a companion of semi-amplitude K is the likelihood
 ratio L(K) = f_K(x) / f_0(x), with x = -log10 p_single and f_0(x) = ln(10) 10^-x. f_K is measured by injecting
-companions into a grid of representative catalogue stars (completeness.Completeness) and smoothing the
-resulting x with a Gaussian kernel. Injections that land at the forest floor (p_single at the catalogue
-minimum) are kept as a separate probability. A catalogue star uses the mean density of its nearest grid stars
+companions into a grid of representative catalog stars (completeness.Completeness) and smoothing the
+resulting x with a Gaussian kernel. Injections that land at the forest floor (p_single at the catalog
+minimum) are kept as a separate probability. A catalog star uses the mean density of its nearest grid stars
 in (log n_transits, time_span, G_RVS, log rel, BP-RP).
 
 At each K the orbit is drawn from `orbit_prior`. The grid is built by the pipeline stage likelihood_grid and
@@ -25,7 +25,7 @@ N_NEIGHBOURS = 8
 GRID_VARS = ("log_n", "time_span", "external_apparent_grvs", "log_rel", "bp_rp")
 GRID_COLUMNS = ("source_id", "bp_rp", "mg", "phot_g_mean_mag", "external_apparent_grvs", "n_transits", "sigma",
                 "bit9_fraction", "time_span")
-SUBSAMPLE = 500_000                                  # catalogue stars the grid is drawn from
+SUBSAMPLE = 500_000                                  # catalog stars the grid is drawn from
 
 
 def orbit_prior(n, rng):
@@ -49,8 +49,8 @@ def _with_grid_vars(d):
     return d.with_columns(log_n=pl.col("n_transits").log(), log_rel=pl.col("rel").log())
 
 
-def catalogue(data):
-    """Catalogue stars that can get a likelihood: p_single finite, at least completeness.MIN_TRANSITS transits
+def catalog(data):
+    """Catalog stars that can get a likelihood: p_single finite, at least completeness.MIN_TRANSITS transits
     and all grid variables finite.
 
     Parameters
@@ -112,7 +112,7 @@ def density_tables(p, floor):
     p : numpy.ndarray
         Injected p_single, shape (n_star, n_K, n_per).
     floor : float
-        Smallest p_single in the catalogue.
+        Smallest p_single in the catalog.
 
     Returns
     -------
@@ -138,10 +138,10 @@ def density_tables(p, floor):
 
 
 def build_grid(data, n_grid=10_000, n_injections=200, seed=32, log=print):
-    """Inject into a grid of catalogue stars and write work/likelihood_grid.npz.
+    """Inject into a grid of catalog stars and write work/likelihood_grid.npz.
 
-    Grid stars are drawn without replacement from a random subsample of the catalogue, with weights
-    proportional to r^5, where r is the distance to the 50th neighbour in the standardised grid variables.
+    Grid stars are drawn without replacement from a random subsample of the catalog, with weights
+    proportional to r^5, where r is the distance to the 50th neighbour in the standardized grid variables.
     This spreads the grid evenly over the five variables.
 
     Parameters
@@ -155,7 +155,7 @@ def build_grid(data, n_grid=10_000, n_injections=200, seed=32, log=print):
     """
     from sklearn.neighbors import KDTree
     rng = np.random.default_rng(seed)
-    cat = catalogue(data)
+    cat = catalog(data)
     floor = float(cat["p_single"].min())
     sub = cat.sample(min(SUBSAMPLE, cat.height), seed=1)
     X = sub.select(GRID_VARS).to_numpy()

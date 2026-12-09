@@ -1,10 +1,10 @@
 Tutorial: a run on mock data
 ============================
 
-In this tutorial we build a small mock DR4 data set, run the full pipeline on it and check the catalogue against
+In this tutorial we build a small mock DR4 data set, run the full pipeline on it and check the catalog against
 the injected truth. It takes a few minutes on a laptop.
 
-The mock is built from real paired 1.5 stars. The user needs the paired 1.5 catalogue
+The mock is built from real paired 1.5 stars. The user needs the paired 1.5 catalog
 (``paired_v1.5_catalog.parquet``, https://doi.org/10.5281/zenodo.6677444) and the certified-single reference
 (``certified_singles.parquet``, https://doi.org/10.5281/zenodo.25020632).
 
@@ -30,7 +30,7 @@ Run the pipeline
    python -m paired2.pipeline --data mock_data --drop-worst 0 --grid-stars 300 --grid-injections 50 all
 
 The mock has no outlying transits, so we drop no transit. A small likelihood grid is enough for the mock. Each
-stage prints one line, and the catalogue is ``mock_data/out/paired2_catalog.parquet``.
+stage prints one line, and the catalog is ``mock_data/out/paired2_catalog.parquet``.
 
 Look at the result
 ------------------

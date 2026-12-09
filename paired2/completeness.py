@@ -1,17 +1,17 @@
 """Per-star completeness. Gives the distribution of p_single for a star with a companion, through the same
-chain as the catalogue. Used for the likelihood and for population models.
+chain as the catalog. Used for the likelihood and for population models.
 
 For a target star and an orbit (P, K, e, omega, phase):
 
 1. Take the target's own DR4 transit times and per-transit errors (usable transits, see
    epoch_score.usable_transits).
-2. Noise. Take the normalised residuals (v - vbar_w) / sigma of a matched certified single (NoiseLibrary) and
+2. Noise. Take the normalized residuals (v - vbar_w) / sigma of a matched certified single (NoiseLibrary) and
    scale them by the target's errors.
 3. Add the companion's reflex RV (mock.rv_curve).
 4. Response. Multiply the target's errors by a factor drawn from real DR4 SB1-type binaries in the same
    (period, K) cell (Response).
-5. Score. Epoch z with 1/sigma^2 weights and the catalogue's transit drop (work/epoch_scores.json), then the
-   catalogue forest p_raw, then p_single = F0(p_raw | rel, G_RVS, BP-RP).
+5. Score. Epoch z with 1/sigma^2 weights and the catalog's transit drop (work/epoch_scores.json), then the
+   catalog forest p_raw, then p_single = F0(p_raw | rel, G_RVS, BP-RP).
 
 Orbits are given as K. Callers convert mass ratio and separation with their own primary masses.
 """
@@ -107,7 +107,7 @@ def padded_from_ragged(flat, off, rows, m=None):
 
 # score
 def epoch_settings(data):
-    """Settings the catalogue epoch scores were made with, from work/epoch_scores.json.
+    """Settings the catalog epoch scores were made with, from work/epoch_scores.json.
 
     Parameters
     ----------
@@ -135,7 +135,7 @@ def epoch_settings(data):
 
 
 def score(v, w, mask, drop_worst=1):
-    """Epoch score z for each row, as in the catalogue.
+    """Epoch score z for each row, as in the catalog.
 
     Parameters
     ----------
@@ -171,7 +171,7 @@ def score(v, w, mask, drop_worst=1):
 # noise library
 @dataclass
 class NoiseLibrary:
-    """Normalised residuals (v - vbar_w) / sigma of certified singles, for injections.
+    """Normalized residuals (v - vbar_w) / sigma of certified singles, for injections.
 
     A target is matched to its nearest singles in (log rel, bit-9 fraction, BP-RP, M_G) within its G_RVS 0.5-mag
     bin. Build with `NoiseLibrary.build`.
@@ -179,7 +179,7 @@ class NoiseLibrary:
     flat: np.ndarray            # concatenated (v - vbar_w) / sigma
     off: np.ndarray             # offsets, per single
     g_bin: np.ndarray           # G_RVS bin, per single
-    feats: np.ndarray           # standardised (log rel, bit9_fraction, bp_rp, mg), per single
+    feats: np.ndarray           # standardized (log rel, bit9_fraction, bp_rp, mg), per single
     scale: np.ndarray
     trees: dict                 # g_bin -> (sklearn KDTree, single indices)
     k: int = 40
@@ -337,7 +337,7 @@ class Completeness:
     data : path
         Data directory with the pipeline outputs.
     targets : polars.DataFrame
-        Catalogue rows of the stars to inject into (source_id, forest features, sigma). rel is added if missing.
+        Catalog rows of the stars to inject into (source_id, forest features, sigma). rel is added if missing.
     library : NoiseLibrary
     response : Response, optional
     base : forest.ForestCalibration, optional
@@ -456,7 +456,7 @@ def load(data, targets, response=True):
     ----------
     data : path
     targets : polars.DataFrame
-        Catalogue rows: source_id, the forest features and sigma.
+        Catalog rows: source_id, the forest features and sigma.
     response : bool
         Use the SB1 error response from work/sb1_response.parquet.
 

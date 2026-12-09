@@ -7,14 +7,14 @@ Star rows
 ---------
 
 Both tools take rows with the forest features, ``sigma``, ``rel``, ``time_span`` and ``p_single``.
-``likelihood.catalogue`` returns these rows for every star that can receive a likelihood.
+``likelihood.catalog`` returns these rows for every star that can receive a likelihood.
 
 .. code-block:: python
 
    import polars as pl
    from paired2 import likelihood
 
-   cat = likelihood.catalogue("DATA")
+   cat = likelihood.catalog("DATA")
    stars = cat.filter(pl.col("source_id").is_in(my_ids))
 
 Likelihood over K

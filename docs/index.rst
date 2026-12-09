@@ -7,16 +7,16 @@ scatter of each star's per-transit velocities and calibrate the score against sp
 single stars with similar properties. Fainter stars have only summary statistics in DR4 and receive no p-value
 in this version. We will add them in a later version.
 
-The catalogue gives two p-values per star:
+The catalog gives two p-values per star:
 
 ``p_raw``
     The calibrated p-value of the scatter score.
 
 ``p_single``
-    ``p_raw`` recalibrated to be uniform for single stars at every relative error, G_RVS and colour.
+    ``p_raw`` recalibrated to be uniform for single stars at every relative error, G_RVS and color.
 
 It is important to note that neither value is the probability that a star is single. ``p_single`` is the
-probability that a single star with the same relative error, G_RVS and colour would show radial-velocity
+probability that a single star with the same relative error, G_RVS and color would show radial-velocity
 scatter at least as large as the star's. A small value therefore means the scatter is unusual for a single
 star. Turning it into the probability that a star is single requires two further ingredients: the fraction of
 stars with companions, and how likely the star's scatter is under a companion. ``paired2.likelihood`` provides

@@ -191,7 +191,7 @@ def make_mock_dr4(data_dir, n_field=30000, n_certified=10000, binary_fraction=0.
         Fraction of transits flagged invalid.
     seed : int
     catalog : path
-        paired 1.5 catalogue (paired_v1.5_catalog.parquet).
+        paired 1.5 catalog (paired_v1.5_catalog.parquet).
     certified : path
         Certified-single reference (DR3 union format).
 

@@ -24,13 +24,13 @@ to be single. In contrast, paired2 scores every star, so a non-detection is also
 **Compared with a chi-squared test on the epoch velocities.** The reported per-transit errors are too small. For
 certified single stars at G_RVS = 13, the scatter is 1.6 times the errors, so a chi-squared test flags many
 single stars. We therefore calibrate against the reference stars rather than trusting the errors. The resulting
-`p_single` is uniform for the reference stars at every magnitude, colour and error level, so a threshold or a
+`p_single` is uniform for the reference stars at every magnitude, color and error level, so a threshold or a
 likelihood means the same thing across the sample. Binaries remaining in the reference make the calibration
 conservative. They widen the scatter treated as "normal," so p-values for real binaries are somewhat larger than
 they would be with a pure reference.
 
 **For population studies.** paired2 includes a forward model that passes simulated companions through the same
-scoring and calibration as the catalogue. This gives the probability that a given companion would be detected
+scoring and calibration as the catalog. This gives the probability that a given companion would be detected
 around a given star. Possible use cases include:
 
 - Comparison of binary fractions between a stellar population and a matched control, including upper limits from
@@ -60,29 +60,29 @@ pip install ".[fits]"       # astropy and pandas, for FITS or VOTable inputs
 ## Running
 
 The pipeline requires Gaia DR4 tables and the certified-single reference in one data directory. The tables and
-columns are listed in the documentation (Reference, Inputs). The reference is in the paired2 catalogue record on
+columns are listed in the documentation (Reference, Inputs). The reference is in the paired2 catalog record on
 Zenodo (https://doi.org/10.5281/zenodo.25020632).
 
 ```
 python -m paired2.pipeline --data DATA all
 ```
 
-The pipeline checks that every input is present before it starts. It writes the catalogue to
+The pipeline checks that every input is present before it starts. It writes the catalog to
 `DATA/out/paired2_catalog.parquet`, and it records the inputs, code version and options of each stage in
 `DATA/out/provenance.json`.
 
-## Catalogue
+## Catalog
 
-The catalogue has one row per star with epoch radial velocities. The main columns are:
+The catalog has one row per star with epoch radial velocities. The main columns are:
 
 - `p_raw`: p-value of the radial-velocity scatter, calibrated on the reference stars.
 - `p_single`: `p_raw` recalibrated to be uniform for the reference stars at every relative error, G_RVS and
-  colour.
+  color.
 - `cal_status`: 0 if the star has a p-value.
 - `f0_extrapolated`: the star's relative error is above the range of the reference stars.
 
 It is important to note that `p_single` is not the probability that a star is single. `p_single` is the
-probability that a single star with the same relative error, G_RVS and colour would show radial-velocity
+probability that a single star with the same relative error, G_RVS and color would show radial-velocity
 scatter at least as large as the star's. A small value therefore means the scatter is unusual for a single
 star. Turning it into the probability that a star is single requires two further ingredients: the fraction of
 stars with companions, and how likely the star's scatter is under a companion. `paired2.likelihood` provides
@@ -96,7 +96,7 @@ python tests/test_pipeline_mock.py
 ```
 
 The second test builds a DR4-format mock from real paired 1.5 stars, runs every stage and checks the result
-against the injected truth. It requires the paired 1.5 catalogue and the certified-single reference, given by the
+against the injected truth. It requires the paired 1.5 catalog and the certified-single reference, given by the
 environment variables `PAIRED15_CATALOG` and `PAIRED2_CERTIFIED`. paired 1.5 is on Zenodo
 (https://doi.org/10.5281/zenodo.6677444).
 
@@ -107,7 +107,7 @@ We ask that users cite the software and Chance et al. (2025). `CITATION.cff` giv
 ## Acknowledgements
 
 paired2 uses Gaia DR4 data and a certified-single reference built from APOGEE DR17 and LAMOST DR11
-spectroscopy. We ask that users of paired2 or its catalogue also cite the Gaia, APOGEE and SDSS papers below and
+spectroscopy. We ask that users of paired2 or its catalog also cite the Gaia, APOGEE and SDSS papers below and
 include the Gaia, SDSS and LAMOST acknowledgements.
 
 Quadry Chance's research was supported by an appointment to the NASA Postdoctoral Program at the NASA Goddard
@@ -159,6 +159,6 @@ Papers to cite:
 - Abdurro'uf et al. 2022, ApJS, 259, 35 (SDSS DR17)
 - Blanton et al. 2017, AJ, 154, 28 (SDSS-IV)
 
-## Licence
+## License
 
 MIT.

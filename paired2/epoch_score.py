@@ -2,7 +2,7 @@
 
 The statistic is q = sum w_i (v_i - vbar_w)^2 with w_i = 1 / radial_velocity_error^2. For a single star with
 correct errors it is chi-squared with T - 1 degrees of freedom. The score is x = ln q and
-z = Wilson-Hilferty(x, T), the paired 1.5 standardisation.
+z = Wilson-Hilferty(x, T), the paired 1.5 standardization.
 
 Transits used are those DPAC used for the combined RV, minus transits with rv_invalid_reason bit 6
 (error above 1000 km/s) or bit 9 (CCF-shape or time-series outliers, data model p. 985). Star-level flags for
@@ -21,7 +21,7 @@ def wh_from_x(x, T):
     """Wilson-Hilferty score.
 
     z is standard normal for a single star with correct errors, for any T. Copied from
-    paired.dof_score.wh_from_x (Chance et al. 2025, https://github.com/quadrychance/paired, MIT licence).
+    paired.dof_score.wh_from_x (Chance et al. 2025, https://github.com/quadrychance/paired, MIT license).
 
     Parameters
     ----------

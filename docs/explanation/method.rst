@@ -15,7 +15,7 @@ we compute
 
    q = \sum_i w_i (v_i - \bar v_w)^2, \qquad w_i = 1/\sigma_i^2,
 
-and standardise it with the Wilson-Hilferty transform, :math:`z = \mathrm{WH}(\ln q, T)`, as in paired 1.5.
+and standardize it with the Wilson-Hilferty transform, :math:`z = \mathrm{WH}(\ln q, T)`, as in paired 1.5.
 
 Transit selection
 -----------------
@@ -49,7 +49,7 @@ We define ``p_raw`` as the share of comparable certified singles whose score is 
 star's. A cross-conformal quantile regression forest decides which stars are "comparable," based on BP-RP, M_G,
 external G_RVS, number of transits, the fraction of the star's epoch rows with bit 9, and the time span of the
 transits. We split the reference into three folds. A forest fitted on two folds scores the third fold and every
-catalogue star, and
+catalog star, and
 
 .. math::
 
@@ -65,7 +65,7 @@ in its BP-RP 0.1 x G_RVS 0.25 cell.
 
 ``p_single = F0(p_raw | rel, G_RVS, BP-RP)``, where F0 is the conditional distribution of ``p_raw`` for single
 stars. F0 is a forest fitted to out-of-sample ``p_raw`` of the certified singles. As a result, ``p_single`` is
-uniform for single stars at every relative error, G_RVS and colour. We leave cool broad-lined singles
+uniform for single stars at every relative error, G_RVS and color. We leave cool broad-lined singles
 (``vbroad`` >= 20 km/s and template T_eff < 6200 K) out of the F0 fit.
 
 ``f0_extrapolated`` marks stars whose relative error is above the 99.5th percentile of the singles in the same
@@ -75,7 +75,7 @@ Injections
 ----------
 
 ``paired2.completeness`` computes ``p_single`` for a star with a given companion orbit, through the same chain
-as the catalogue, on the star's own transit times and errors. The noise is the normalised residuals of a matched
+as the catalog, on the star's own transit times and errors. The noise is the normalized residuals of a matched
 certified single, drawn without replacement and scaled by the star's errors. We multiply the star's errors by a
 factor drawn from real DR4 SB1-type binaries with similar period and K.
 
@@ -84,7 +84,7 @@ Likelihood
 
 Because ``p_single`` is uniform for single stars, the likelihood of a companion with semi-amplitude K is the
 density of ``p_single`` under injected companions divided by the null density. We tabulate the density of
-:math:`-\log_{10}` ``p_single`` for a grid of catalogue stars chosen to cover number of transits, time span,
-G_RVS, relative error and colour, on a log grid of K. At each K, the orbit's period, eccentricity, argument of
-periastron and phase are drawn from ``likelihood.orbit_prior``. A catalogue star uses the mean table of its
+:math:`-\log_{10}` ``p_single`` for a grid of catalog stars chosen to cover number of transits, time span,
+G_RVS, relative error and color, on a log grid of K. At each K, the orbit's period, eccentricity, argument of
+periastron and phase are drawn from ``likelihood.orbit_prior``. A catalog star uses the mean table of its
 nearest grid stars, and a density floor keeps the likelihood finite where no injection landed.

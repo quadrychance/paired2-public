@@ -11,7 +11,7 @@ Run the pipeline on DR4
 
    The pipeline first checks that all inputs are present and lists any that are missing.
 
-3. The pipeline writes the catalogue to ``DATA/out/paired2_catalog.parquet``. ``DATA/out/provenance.json``
+3. The pipeline writes the catalog to ``DATA/out/paired2_catalog.parquet``. ``DATA/out/provenance.json``
    records the inputs, code version and options of each stage.
 
 On a 48 GB laptop with a GPU, epoch scoring of the whole sky takes about 15 minutes, the p-values a few minutes

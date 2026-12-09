@@ -1,6 +1,6 @@
-"""Forward model: the probability that a companion around a catalogue star gives p_single below a threshold.
+"""Forward model: the probability that a companion around a catalog star gives p_single below a threshold.
 
-Each companion is injected on the star's own transits and scored through the catalogue chain
+Each companion is injected on the star's own transits and scored through the catalog chain
 (completeness.Completeness). Build the Completeness for your stars with ``completeness.load(data, targets)``
 and pass row indices into its targets.
 """
