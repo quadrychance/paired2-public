@@ -1,13 +1,13 @@
 Get likelihoods and detection probabilities
 ===========================================
 
-These need a data directory where the pipeline has run through ``likelihood_grid``.
+Both tools require a data directory where the pipeline has run through ``likelihood_grid``.
 
 Star rows
 ---------
 
 Both tools take rows with the forest features, ``sigma``, ``rel``, ``time_span`` and ``p_single``.
-``likelihood.catalogue`` returns them for every star that can get a likelihood.
+``likelihood.catalogue`` returns these rows for every star that can receive a likelihood.
 
 .. code-block:: python
 
@@ -26,8 +26,8 @@ Likelihood over K
    lnL = grid.log_likelihood(stars)              # shape (n_star, 32), on likelihood.K_GRID
    likelihood.posterior_percentiles(lnL[0])      # K percentiles for the first star, log-uniform prior
 
-``lnL`` is relative to no companion, so it can be multiplied into a population model directly. At each K the
-period, eccentricity, argument of periastron and phase follow ``likelihood.orbit_prior``.
+``lnL`` is relative to no companion, so the user can multiply it into a population model directly. At each K,
+the period, eccentricity, argument of periastron and phase follow ``likelihood.orbit_prior``.
 
 Detection probability
 ---------------------
@@ -43,8 +43,8 @@ Detection probability
    curve = forward.detection_curve(comp, rows)                                  # orbit prior, every K
    forward.upper_limit(curve[0])                                                # K detected 90% of the time
 
-A detection means ``p_single`` below ``threshold`` (default 0.005). Orbits are given as K. Convert mass ratio
-and separation to K with your own primary masses.
+We define a "detection" as ``p_single`` below ``threshold`` (0.005 by default). Orbits are given as K, and the
+user converts mass ratio and separation to K with their own primary masses.
 
-Building ``comp`` reads the epoch transits of the stars and of the certified singles. Build it once for all
-the stars you need.
+Building ``comp`` reads the epoch transits of the stars and of the certified singles, so it is best built once
+for all the stars of interest.

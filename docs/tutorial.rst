@@ -1,11 +1,11 @@
 Tutorial: a run on mock data
 ============================
 
-This tutorial builds a small mock DR4 data set, runs the full pipeline on it and checks the catalogue against
+In this tutorial we build a small mock DR4 data set, run the full pipeline on it and check the catalogue against
 the injected truth. It takes a few minutes on a laptop.
 
-The mock is built from real paired 1.5 stars. You need the paired 1.5 catalogue
-(``paired_v1.5_catalog.parquet``) and the certified-single reference distributed with paired2.
+The mock is built from real paired 1.5 stars. The user needs the paired 1.5 catalogue
+(``paired_v1.5_catalog.parquet``) and the certified-single reference.
 
 Build the mock
 --------------
@@ -26,10 +26,10 @@ Run the pipeline
 
 .. code-block:: bash
 
-   python -m paired2.pipeline --data mock_data --drop-worst 0 all
+   python -m paired2.pipeline --data mock_data --drop-worst 0 --grid-stars 300 --grid-injections 50 all
 
-The mock has no outlying transits, so no transit is dropped. Each stage prints one line. The catalogue is
-``mock_data/out/paired2_catalog.parquet``.
+The mock has no outlying transits, so we drop no transit. A small likelihood grid is enough for the mock. Each
+stage prints one line, and the catalogue is ``mock_data/out/paired2_catalog.parquet``.
 
 Look at the result
 ------------------
@@ -48,5 +48,5 @@ Look at the result
    binaries = d.filter(pl.col("is_binary"))
    print((binaries["p_single"] < 0.005).mean())    # depends on the companions' amplitudes
 
-For single stars ``p_single`` is uniform, so about 5% fall below 0.05. Binaries with large reflex amplitudes
-have very small ``p_single``.
+For single stars ``p_single`` is uniform, so about 5% fall below 0.05. Binaries with large reflex amplitudes have
+very small ``p_single``.
