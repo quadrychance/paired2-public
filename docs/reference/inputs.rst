@@ -36,5 +36,5 @@ path                                          contents
 ``raw/vbroad/all_source_rvs_vbroad.parquet``  ``source_id``, ``vbroad``, ``vbroad_is_valid`` from
                                               ``all_source_rvs``
 ``reference/certified_singles.parquet``       the certified-single reference, from the paired2 catalog record on
-                                              Zenodo (https://doi.org/10.5281/zenodo.25020632)
+                                              Zenodo (https://doi.org/10.5281/zenodo.25020631)
 ============================================  ======================================================================

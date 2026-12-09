@@ -61,7 +61,7 @@ pip install ".[fits]"       # astropy and pandas, for FITS or VOTable inputs
 
 The pipeline requires Gaia DR4 tables and the certified-single reference in one data directory. The tables and
 columns are listed in the documentation (Reference, Inputs). The reference is in the paired2 catalog record on
-Zenodo (https://doi.org/10.5281/zenodo.25020632).
+Zenodo (https://doi.org/10.5281/zenodo.25020631).
 
 ```
 python -m paired2.pipeline --data DATA all
